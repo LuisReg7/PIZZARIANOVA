@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bella Notte Pizzeria | A Verdadeira Pizza Artesanal</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Poppins:wght@300;400;600&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --primary: #e63946;
+            /* Vermelho Pizza */
+            --gold: #d4af37;
+            --dark: #121212;
+            --bg-light: #f8f9fa;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--bg-light);
+            color: #333;
+            scroll-behavior: smooth;
+        }
+
+        /* HEADER */
+        header {
+            height: 100vh;
+            background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)),
+                url('https://images.unsplash.com/photo-1513104890138-7c749659a591?q=80&w=2000&auto=format&fit=crop');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: white;
+            padding: 20px;
+        }
+
+        header h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 4rem;
+            color: var(--gold);
+            margin-bottom: 10px;
+        }
+
+        header p {
+            font-size: 1.2rem;
+            max-width: 600px;
+            margin-bottom: 30px;
+        }
+
+        .btn-order {
+            background-color: var(--primary);
+            color: white;
+            padding: 15px 35px;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: bold;
+            text-transform: uppercase;
+            transition: 0.3s;
+        }
+
+        .btn-order:hover {
+            background-color: #c1272d;
+            transform: scale(1.05);
+        }
+
+        /* CARDÁPIO */
+        .menu-section {
+            max-width: 1100px;
+            margin: 80px auto;
+            padding: 0 20px;
+        }
+
+        .section-title {
+            text-align: center;
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            margin-bottom: 50px;
+        }
+
+        .section-title span {
+            color: var(--primary);
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .pizza-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: 0.3s;
+        }
+
+        .pizza-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .pizza-card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .pizza-info {
+            padding: 20px;
+        }
+
+        .pizza-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+
+        .pizza-header h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.4rem;
+        }
+
+        .price {
+            color: var(--primary);
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+
+        .ingredients {
+            font-size: 0.9rem;
+            color: #777;
+            margin-bottom: 20px;
+            min-height: 40px;
+        }
+
+        .buy-link {
+            display: block;
+            text-align: center;
+            background: var(--dark);
+            color: white;
+            padding: 10px;
+            text-decoration: none;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            transition: 0.3s;
+        }
+
+        .buy-link:hover {
+            background: var(--primary);
+        }
+
+        /* FOOTER */
+        footer {
+            background: var(--dark);
+            color: white;
+            padding: 60px 20px;
+            text-align: center;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 40px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .footer-item h4 {
+            color: var(--gold);
+            margin-bottom: 15px;
+            text-transform: uppercase;
+        }
+
+        .whatsapp-fixed {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: #25d366;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+            z-index: 1000;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h1>Bella Notte</h1>
+        <p>A tradição da verdadeira pizza italiana assada no forno a lenha, agora no Rio de Janeiro.</p>
+        <a href="#cardapio" class="btn-order">Ver Cardápio</a>
+    </header>
+
+    <section id="cardapio" class="menu-section">
+        <h2 class="section-title">Nossas <span>Pizzas</span></h2>
+
+        <div class="grid">
+            <div class="pizza-card">
+                <img src="https://images.unsplash.com/photo-1574071318508-1cdbad80ad38?q=80&w=500&auto=format&fit=crop"
+                    alt="Margherita">
+                <div class="pizza-info">
+                    <div class="pizza-header">
+                        <h3>Margherita Clássica</h3>
+                        <span class="price">R$ 45</span>
+                    </div>
+                    <p class="ingredients">Molho de tomate artesanal, muçarela de búfala, manjericão fresco e azeite.
+                    </p>
+                    <a href="https://wa.me/5521968141502?text=Quero uma Margherita Clássica" class="buy-link">Pedir
+                        Agora</a>
+                </div>
+            </div>
+
+            <div class="pizza-card">
+                <img src="https://images.unsplash.com/photo-1534308983496-4fabb1a015ee?q=80&w=500&auto=format&fit=crop"
+                    alt="Calabresa">
+                <div class="pizza-info">
+                    <div class="pizza-header">
+                        <h3>Calabresa Premium</h3>
+                        <span class="price">R$ 50</span>
+                    </div>
+                    <p class="ingredients">Calabresa defumada fatiada, cebola roxa, azeitonas pretas e orégano.</p>
+                    <a href="https://wa.me/5521968141502?text=Quero uma Calabresa Premium" class="buy-link">Pedir
+                        Agora</a>
+                </div>
+            </div>
+
+            <div class="pizza-card">
+                <img src="https://images.unsplash.com/photo-1513104890138-7c749659a591?q=80&w=500&auto=format&fit=crop"
+                    alt="Quatro Queijos">
+                <div class="pizza-info">
+                    <div class="pizza-header">
+                        <h3>Quatro Queijos</h3>
+                        <span class="price">R$ 55</span>
+                    </div>
+                    <p class="ingredients">Muçarela, parmesão, gorgonzola e catupiry original.</p>
+                    <a href="https://wa.me/5521968141502?text=Quero uma Pizza Quatro Queijos" class="buy-link">Pedir
+                        Agora</a>
+                </div>
+            </div>
+
+            <div class="pizza-card">
+                <img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?q=80&w=500&auto=format&fit=crop"
+                    alt="Pepperoni">
+                <div class="pizza-info">
+                    <div class="pizza-header">
+                        <h3>Pepperoni Royale</h3>
+                        <span class="price">R$ 60</span>
+                    </div>
+                    <p class="ingredients">Muçarela, pepperoni americano crocante e um toque de pimenta calabresa.</p>
+                    <a href="https://wa.me/5521968141502?text=Quero uma Pepperoni Royale" class="buy-link">Pedir
+                        Agora</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-item">
+                <h4>Onde Estamos</h4>
+                <p>Rua das Pizzas, 123<br>Rio de Janeiro - RJ</p>
+            </div>
+            <div class="footer-item">
+                <h4>Horários</h4>
+                <p>Terça a Domingo<br>18h às 23:30h</p>
+            </div>
+            <div class="footer-item">
+                <h4>Contato</h4>
+                <p>(21) 96814-1502<br>contato@bellanotte.com</p>
+            </div>
+        </div>
+        <p style="margin-top: 50px; opacity: 0.5;">&copy; 2026 Bella Notte Pizzeria. Todos os direitos reservados.</p>
+    </footer>
+
+    <a href="https://wa.me/5521968141502" class="whatsapp-fixed" target="_blank">
+        <img src="https://cdn-icons-png.flaticon.com/512/733/733585.png" width="35" alt="WhatsApp">
+    </a>
+
+</body>
+
+</html>
